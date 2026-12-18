@@ -92,6 +92,44 @@ main {
   padding: 0 24px;
 }
 
+/* ---------- Global nav (app/layout.tsx) ---------- */
+
+.site-nav {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.site-nav__inner {
+  display: flex;
+  gap: 20px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.site-nav a {
+  color: var(--muted);
+}
+
+.site-nav a:hover {
+  color: var(--accent);
+}
+
+.site-nav a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ---------- About page ---------- */
+
+.about__text {
+  max-width: 60ch;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
 /* ---------- Header ---------- */
 
 .site-header {
