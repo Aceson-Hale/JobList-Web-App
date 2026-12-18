@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import type { Job } from "@/lib/jobs";
+import type { Job } from "@/lib/types";
 import { priorityLabels, statusLabels, statusOrder } from "./jobLabels";
 import styles from "./JobBoard.module.css";
 

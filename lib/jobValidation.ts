@@ -1,4 +1,5 @@
-import type { Job, JobChanges } from "./jobs";
+import type { JobChanges } from "./jobs";
+import type { Job } from "./types";
 
 const statuses: Job["status"][] = ["quoted", "scheduled", "in-progress", "done"];
 const priorities: Job["priority"][] = ["low", "medium", "high"];

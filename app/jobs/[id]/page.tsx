@@ -1,6 +1,6 @@
 import { headers } from "next/headers";
 import Link from "next/link";
-import type { Job } from "@/lib/jobs";
+import type { Job } from "@/lib/types";
 import { currency, statusLabels } from "../jobLabels";
 import styles from "../jobs.module.css";
 

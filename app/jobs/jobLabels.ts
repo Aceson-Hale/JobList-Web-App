@@ -1,4 +1,4 @@
-import type { Job } from "@/lib/jobs";
+import type { Job } from "@/lib/types";
 
 // Shared by JobView, JobList and JobBoard.
 

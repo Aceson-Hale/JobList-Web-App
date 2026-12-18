@@ -2,7 +2,7 @@
 
 import { useRef, useState, type KeyboardEvent } from "react";
 import Link from "next/link";
-import type { Job } from "@/lib/jobs";
+import type { Job } from "@/lib/types";
 import EditJobForm from "./EditJobForm";
 import { currency, statusLabels } from "./jobLabels";
 import styles from "./JobList.module.css";
@@ -72,7 +72,9 @@ function JobRow({
       const res = await fetch(`/api/jobs/${encodeURIComponent(job.id)}`, {
         method: "DELETE",
       });
-      if (!res.ok) {
+      // 404 means this server copy never had the job (Vercel memory resets),
+      // so there's nothing to delete there: remove it from the browser's list.
+      if (!res.ok && res.status !== 404) {
         throw new Error(`Request failed with status ${res.status}`);
       }
       onDelete(job.id);
@@ -114,6 +116,12 @@ function JobRow({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ title: newTitle }),
       });
+      // 404: this server copy doesn't have the job (Vercel memory resets),
+      // so rename it in the browser's saved list instead.
+      if (res.status === 404) {
+        onUpdate({ ...job, title: newTitle });
+        return;
+      }
       if (!res.ok) {
         throw new Error(`Request failed with status ${res.status}`);
       }

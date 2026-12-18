@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import type { Job } from "@/lib/jobs";
+import type { Job } from "@/lib/types";
+import TipWidget from "./components/TipWidget";
 
 const statusLabels: Record<Job["status"], string> = {
   quoted: "Quoted",
@@ -111,6 +112,10 @@ export default function Home() {
             </Link>
           </div>
         </section>
+
+        <div className="container">
+          <TipWidget />
+        </div>
       </main>
 
       <footer className="site-footer">

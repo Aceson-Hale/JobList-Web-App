@@ -1,12 +1,4 @@
-export interface Job {
-  id: string;
-  title: string;
-  status: "quoted" | "scheduled" | "in-progress" | "done";
-  priority: "low" | "medium" | "high";
-  client: string;
-  assignee: string;
-  price: number;
-}
+import type { Job } from "./types";
 
 // The fields a caller supplies when creating a job. Only the title is required;
 // addJob fills in the id and defaults for the rest.

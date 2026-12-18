@@ -1,14 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { Job } from "@/lib/jobs";
+import type { Job } from "@/lib/types";
 import AddJobForm from "./AddJobForm";
 import JobBoard from "./JobBoard";
 import JobList from "./JobList";
 import { statusLabels, statusOrder } from "./jobLabels";
 import styles from "./jobs.module.css";
 
-type Filter = "all" | "quoted" | "scheduled" | "in-progress" | "done";
+type Filter = "all" | Job["status"];
 // "manual" keeps the order of the jobs array, which drag-to-reorder changes.
 type Sort = "price" | "client" | "recent" | "manual";
 
@@ -56,6 +56,15 @@ function applyFilterAndSort(
   });
 }
 
+// The next free id in this browser's list: highest JOB number + 1.
+function nextLocalId(jobs: Job[]): string {
+  const highest = Math.max(
+    0,
+    ...jobs.map((job) => Number(job.id.replace(/\D/g, "")) || 0),
+  );
+  return `JOB-${String(highest + 1).padStart(3, "0")}`;
+}
+
 export default function JobView({ jobs }: { jobs: Job[] }) {
   // The server's list is the starting value; jobs added with the form are
   // appended here, so the list updates without fetching again.
@@ -98,7 +107,15 @@ export default function JobView({ jobs }: { jobs: Job[] }) {
   const visibleJobs = applyFilterAndSort(allJobs, filter, sort);
 
   function handleAdd(job: Job) {
-    setAllJobs((current) => [...current, job]);
+    setAllJobs((current) => {
+      // On Vercel each server copy numbers jobs from its own short-lived
+      // memory, so the id it returns may already be in this browser's list.
+      // Ids must be unique (they're React keys and /jobs/[id] links).
+      if (!current.some((existing) => existing.id === job.id)) {
+        return [...current, job];
+      }
+      return [...current, { ...job, id: nextLocalId(current) }];
+    });
   }
 
   function handleUpdate(updated: Job) {

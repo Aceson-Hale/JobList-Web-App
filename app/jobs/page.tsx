@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getJobs, type Job } from "@/lib/jobs";
+import { getJobs } from "@/lib/jobs";
+import type { Job } from "@/lib/types";
 import JobView from "./JobView";
 import styles from "./jobs.module.css";
 
