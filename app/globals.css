@@ -141,6 +141,7 @@ main {
 /* ---------- Buttons ---------- */
 
 .button {
+  display: inline-block; /* so a <Link> styled as a button gets padding */
   font: inherit;
   font-weight: 600;
   padding: 12px 24px;
@@ -182,10 +183,48 @@ main {
 }
 
 .job-card {
+  position: relative; /* anchors the stretched title link below */
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 20px;
+  transition: border-color 0.15s;
+}
+
+/* The title link covers the whole card, so clicking anywhere opens the job. */
+.job-card__title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.job-card:hover {
+  border-color: var(--accent);
+}
+
+.job-card:has(a:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.job-card__title a:focus-visible {
+  outline: none; /* the card's outline above shows focus instead */
+}
+
+.jobs__more {
+  display: inline-block;
+  margin-top: 20px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.jobs__more:hover {
+  text-decoration: underline;
+}
+
+.brand:hover {
+  opacity: 0.85;
 }
 
 .job-card__top {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { Job } from "@/lib/jobs";
 import styles from "./AddJobForm.module.css";
 
@@ -12,6 +12,15 @@ export default function AddJobForm({ onAdd }: { onAdd: (job: Job) => void }) {
   const [price, setPrice] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const titleRef = useRef<HTMLInputElement>(null);
+
+  // The homepage's "Add a job" button links to /jobs#add-job: when we arrive
+  // that way, put the cursor straight into the Title field.
+  useEffect(() => {
+    if (window.location.hash === "#add-job") {
+      titleRef.current?.focus();
+    }
+  }, []);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -45,13 +54,14 @@ export default function AddJobForm({ onAdd }: { onAdd: (job: Job) => void }) {
   }
 
   return (
-    <form className={styles.form} onSubmit={handleSubmit}>
+    <form id="add-job" className={styles.form} onSubmit={handleSubmit}>
       <h2 className={styles.heading}>Add a job</h2>
       {/* A disabled fieldset disables every input and button inside it. */}
       <fieldset className={styles.fields} disabled={isSubmitting}>
         <label className={styles.field}>
           <span>Title</span>
           <input
+            ref={titleRef}
             type="text"
             value={title}
             onChange={(event) => setTitle(event.target.value)}

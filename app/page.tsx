@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import type { Job } from "@/lib/jobs";
 
 const statusLabels: Record<Job["status"], string> = {
@@ -47,7 +48,9 @@ export default function Home() {
     <>
       <header className="site-header">
         <div className="container site-header__inner">
-          <span className="brand">FixList</span>
+          <Link href="/" className="brand">
+            FixList
+          </Link>
           <span className="tagline">every job, from quote to done.</span>
         </div>
       </header>
@@ -60,9 +63,9 @@ export default function Home() {
               FixList tracks each job from the first quote to the final
               invoice, so nothing falls through the cracks.
             </p>
-            <button type="button" className="button button--primary">
+            <Link href="/jobs#add-job" className="button button--primary">
               Add a job
-            </button>
+            </Link>
           </div>
         </section>
 
@@ -84,7 +87,12 @@ export default function Home() {
                       {statusLabels[job.status]}
                     </span>
                   </div>
-                  <h3 className="job-card__title">{job.title}</h3>
+                  <h3 className="job-card__title">
+                    {/* The link stretches over the whole card (see globals.css). */}
+                    <Link href={`/jobs/${job.id}`} prefetch={false}>
+                      {job.title}
+                    </Link>
+                  </h3>
                   <dl className="job-card__meta">
                     <div>
                       <dt>Client</dt>
@@ -98,6 +106,9 @@ export default function Home() {
                 </li>
               ))}
             </ul>
+            <Link href="/jobs" className="jobs__more">
+              Manage all jobs →
+            </Link>
           </div>
         </section>
       </main>
