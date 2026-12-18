@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import Link from "next/link";
+import { Suspense } from "react";
+import Nav, { NavFallback } from "./Nav";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -22,13 +23,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
       <body>
-        <nav className="site-nav" aria-label="Main">
-          <div className="container site-nav__inner">
-            <Link href="/">Home</Link>
-            <Link href="/jobs">Jobs</Link>
-            <Link href="/about">About</Link>
-          </div>
-        </nav>
+        {/* Nav uses usePathname, which with Cache Components must sit inside
+            <Suspense> or the build fails on /jobs/[id]. */}
+        <Suspense fallback={<NavFallback />}>
+          <Nav />
+        </Suspense>
         {children}
       </body>
     </html>

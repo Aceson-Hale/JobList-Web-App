@@ -1,9 +1,16 @@
 // Shown while app/jobs/[id]/page.tsx awaits params and fetches the job.
 // Next.js wraps the page in <Suspense fallback={<Loading />}> for us.
 //
-// A skeleton in the same shape and position as the detail page (back link,
-// status pill, title, then Job / Client / Price rows), so the real content
-// replaces it without the layout jumping. Server component: no "use client".
+// Same structure as the job detail card: back link, status pill, title bar,
+// then Job / Client / Price rows. Each placeholder sits in a box exactly as
+// tall as the real line it stands in for, so the job replaces it in place.
+// Server component: no "use client".
+const rows = [
+  { label: "Job", width: "5.5rem" },
+  { label: "Client", width: "8rem" },
+  { label: "Price", width: "4rem" },
+];
+
 export default function Loading() {
   return (
     <main className="skeleton-page">
@@ -15,89 +22,80 @@ export default function Loading() {
         </p>
 
         <div aria-hidden="true">
-          <div className="skeleton skeleton-back" />
-          <div className="skeleton skeleton-pill" />
-          <div className="skeleton skeleton-title" />
-          <div className="skeleton skeleton-title skeleton-title--short" />
-
-          <div className="skeleton-rows">
-            {["Job", "Client", "Price"].map((label, i) => (
-              <div key={label} className="skeleton-row">
-                <div className="skeleton skeleton-label" />
-                <div
-                  className="skeleton skeleton-value"
-                  style={{ width: ["6rem", "9rem", "4.5rem"][i] }}
-                />
-              </div>
-            ))}
+          <div className="skeleton-line skeleton-line--back">
+            <span className="skeleton" style={{ width: "4rem" }} />
           </div>
+
+          <div className="skeleton-line skeleton-line--pill">
+            <span className="skeleton skeleton--pill" />
+          </div>
+
+          <div className="skeleton-line skeleton-line--title">
+            <span className="skeleton skeleton--title" />
+          </div>
+
+          {rows.map((row) => (
+            <div key={row.label}>
+              <div className="skeleton-line skeleton-line--label">
+                <span className="skeleton skeleton--label" />
+              </div>
+              <div className="skeleton-line skeleton-line--value">
+                <span className="skeleton" style={{ width: row.width }} />
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </main>
   );
 }
 
+// Heights and gaps copied from the real page (jobs.module.css + globals.css).
 const skeletonCss = `
   .skeleton-page {
     padding: 40px 0 72px;
   }
 
+  /* A box the height of one real line, with the placeholder centered in it. */
+  .skeleton-line {
+    display: flex;
+    align-items: center;
+  }
+
+  /* The real back link is inline, so it sits 2px down in its line. */
+  .skeleton-line--back  { height: 22px; margin: 2px 0 15px; }
+  .skeleton-line--pill  { height: 27px; }
+  .skeleton-line--title { height: 48px; margin-bottom: 24px; }
+  .skeleton-line--label { height: 24px; }
+  .skeleton-line--value { height: 24px; }
+
+  /* Low-opacity tint of the text color: reads as "text goes here", in both
+     light and dark mode, without looking like a broken grey box. */
   .skeleton {
+    display: block;
+    height: 14px;
     border-radius: 6px;
-    background: linear-gradient(
-      90deg,
-      var(--surface) 0%,
-      var(--border) 50%,
-      var(--surface) 100%
-    );
-    background-size: 200% 100%;
-    animation: skeleton-shimmer 1.4s ease-in-out infinite;
+    background: color-mix(in srgb, var(--foreground) 9%, transparent);
+    animation: skeleton-pulse 1.6s ease-in-out infinite;
   }
 
-  /* Each block is sized like the text it stands in for. */
-  .skeleton-back {
+  .skeleton--pill {
     width: 5.5rem;
-    height: 0.9rem;
-    margin-bottom: 24px;
-  }
-
-  .skeleton-pill {
-    width: 5.5rem;
-    height: 1.6rem;
+    height: 27px;
     border-radius: 999px;
-    margin-bottom: 14px;
   }
 
-  .skeleton-title {
-    width: min(28rem, 90%);
-    height: 2.1rem;
+  .skeleton--title {
+    width: min(26rem, 85%);
+    height: 32px;
     border-radius: 8px;
-    margin-bottom: 10px;
+    background: color-mix(in srgb, var(--foreground) 12%, transparent);
   }
 
-  .skeleton-title--short {
-    width: min(16rem, 60%);
-    margin-bottom: 32px;
-  }
-
-  .skeleton-rows {
-    display: grid;
-    gap: 18px;
-  }
-
-  .skeleton-row {
-    display: grid;
-    gap: 8px;
-  }
-
-  .skeleton-label {
-    width: 3.5rem;
-    height: 0.75rem;
-    opacity: 0.7;
-  }
-
-  .skeleton-value {
-    height: 1.1rem;
+  .skeleton--label {
+    width: 3rem;
+    height: 11px;
+    background: color-mix(in srgb, var(--foreground) 6%, transparent);
   }
 
   .skeleton-sr-only {
@@ -109,16 +107,14 @@ const skeletonCss = `
     white-space: nowrap;
   }
 
-  @keyframes skeleton-shimmer {
-    from { background-position: 100% 0; }
-    to { background-position: -100% 0; }
+  /* A slow fade, not a spinner. */
+  @keyframes skeleton-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
   }
 
-  /* No shimmer for people who've asked their system for less motion. */
+  /* Hold still for people who've asked their system for less motion. */
   @media (prefers-reduced-motion: reduce) {
-    .skeleton {
-      animation: none;
-      background: var(--border);
-    }
+    .skeleton { animation: none; }
   }
 `;

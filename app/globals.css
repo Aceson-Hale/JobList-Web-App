@@ -101,11 +101,50 @@ main {
 
 .site-nav__inner {
   display: flex;
+  flex-wrap: wrap; /* lets the open mobile menu drop onto its own row */
+  align-items: center;
+  justify-content: space-between;
   gap: 20px;
   padding-top: 10px;
   padding-bottom: 10px;
   font-size: 0.9rem;
   font-weight: 600;
+}
+
+/* FixList name on the left, visible at every width. */
+.site-nav a.site-nav__brand {
+  color: var(--accent);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.site-nav__links {
+  display: flex;
+  gap: 20px;
+}
+
+/* The ☰ button only shows on small screens (see the media query below). */
+.site-nav__toggle {
+  display: none;
+  font: inherit;
+  font-size: 1.25rem;
+  line-height: 1;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--foreground);
+  cursor: pointer;
+}
+
+.site-nav__toggle[aria-expanded="true"] {
+  border-color: var(--accent);
+}
+
+.site-nav__toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .site-nav a {
@@ -116,10 +155,42 @@ main {
   color: var(--accent);
 }
 
+/* The link for the page you're on (Nav.tsx sets it with usePathname). */
+.site-nav a.site-nav__link--active {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
 .site-nav a:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 2px;
+}
+
+/* Under 640px: show ☰, hide the links until it's tapped, then stack them
+   on a full-width row under the FixList name. */
+@media (max-width: 639px) {
+  .site-nav__toggle {
+    display: block;
+  }
+
+  .site-nav__links {
+    display: none;
+    flex-basis: 100%;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .site-nav__links--open {
+    display: flex;
+  }
+
+  .site-nav__links a {
+    padding: 10px 0; /* bigger tap targets */
+  }
 }
 
 /* ---------- About page ---------- */

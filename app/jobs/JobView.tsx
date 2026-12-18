@@ -111,6 +111,14 @@ export default function JobView({ jobs }: { jobs: Job[] }) {
     setAllJobs((current) => current.filter((job) => job.id !== id));
   }
 
+  // The add-job form is always on the page (AddJobForm, id="add-job"), so the
+  // empty state's button scrolls to it and puts the cursor in its first field.
+  function focusAddForm() {
+    const form = document.getElementById("add-job");
+    form?.scrollIntoView({ behavior: "smooth", block: "start" });
+    form?.querySelector("input")?.focus({ preventScroll: true });
+  }
+
   // Moves the dragged job to where the target job is, then switches to
   // Manual sort so the new order is what's shown. If a sort is active, start
   // from the order on screen (all jobs, sorted) so the drop lands where the
@@ -155,7 +163,27 @@ export default function JobView({ jobs }: { jobs: Job[] }) {
         />
       </div>
 
-      {view === "list" ? (
+      {allJobs.length === 0 ? (
+        // No jobs at all: a centered card instead of a blank area.
+        <div className={styles.empty}>
+          <h2 className={styles.emptyTitle}>No jobs yet</h2>
+          <p className={styles.emptyText}>
+            Add your first job to start tracking it from quote to done.
+          </p>
+          <button
+            type="button"
+            className="button button--primary"
+            onClick={focusAddForm}
+          >
+            Add a job
+          </button>
+        </div>
+      ) : visibleJobs.length === 0 ? (
+        // There are jobs, but the status filter hides all of them.
+        <p className={styles.noMatch} role="status">
+          No jobs match this filter.
+        </p>
+      ) : view === "list" ? (
         <JobList
           jobs={visibleJobs}
           onUpdate={handleUpdate}
