@@ -1,0 +1,113 @@
+"use client";
+
+import { useState, type FormEvent } from "react";
+import type { Job } from "@/lib/jobs";
+import { statusLabels, statusOrder } from "./jobLabels";
+import styles from "./EditJobForm.module.css";
+
+// Wait-for-server: the list only changes once the API has saved the edit.
+export default function EditJobForm({
+  job,
+  onSaved,
+  onCancel,
+}: {
+  job: Job;
+  onSaved: (job: Job) => void;
+  onCancel: () => void;
+}) {
+  const [title, setTitle] = useState(job.title);
+  const [client, setClient] = useState(job.client);
+  const [status, setStatus] = useState<Job["status"]>(job.status);
+  const [price, setPrice] = useState(String(job.price));
+  const [isSaving, setIsSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setIsSaving(true);
+    setError(null);
+
+    try {
+      const res = await fetch(`/api/jobs/${encodeURIComponent(job.id)}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title,
+          client,
+          status,
+          price: price === "" ? 0 : Number(price),
+        }),
+      });
+      if (!res.ok) {
+        throw new Error(`Request failed with status ${res.status}`);
+      }
+      onSaved((await res.json()) as Job);
+    } catch {
+      // Keep the form open with the user's changes so they can retry.
+      setError("Could not save changes. Try again.");
+      setIsSaving(false);
+    }
+  }
+
+  return (
+    <form className={styles.form} onSubmit={handleSubmit}>
+      <fieldset className={styles.fields} disabled={isSaving}>
+        <label className={styles.field}>
+          <span>Title</span>
+          <input
+            type="text"
+            value={title}
+            onChange={(event) => setTitle(event.target.value)}
+            required
+            autoFocus
+          />
+        </label>
+        <label className={styles.field}>
+          <span>Client</span>
+          <input
+            type="text"
+            value={client}
+            onChange={(event) => setClient(event.target.value)}
+          />
+        </label>
+        <label className={`${styles.field} ${styles.narrow}`}>
+          <span>Status</span>
+          <select
+            value={status}
+            onChange={(event) => setStatus(event.target.value as Job["status"])}
+          >
+            {statusOrder.map((value) => (
+              <option key={value} value={value}>
+                {statusLabels[value]}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className={`${styles.field} ${styles.narrow}`}>
+          <span>Price ($)</span>
+          <input
+            type="number"
+            min="0"
+            step="1"
+            inputMode="numeric"
+            value={price}
+            onChange={(event) => setPrice(event.target.value)}
+          />
+        </label>
+        <div className={styles.buttons}>
+          <button type="submit" className={styles.save}>
+            {isSaving ? "Saving…" : "Save"}
+          </button>
+          <button type="button" className={styles.cancel} onClick={onCancel}>
+            Cancel
+          </button>
+        </div>
+      </fieldset>
+      {error && (
+        <p className={styles.error} role="alert">
+          {error}
+        </p>
+      )}
+    </form>
+  );
+}

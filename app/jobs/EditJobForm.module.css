@@ -1,0 +1,92 @@
+/* Scoped to EditJobForm.tsx. Colors come from the variables in globals.css. */
+
+.form {
+  width: 100%;
+}
+
+.fields {
+  border: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 160px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.narrow {
+  flex: 0 1 130px;
+}
+
+.field input,
+.field select {
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--foreground);
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 9px;
+}
+
+.field input:focus-visible,
+.field select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.save,
+.cancel {
+  font: inherit;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.save {
+  border: none;
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.save:hover {
+  background: var(--accent-hover);
+}
+
+.cancel {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--foreground);
+}
+
+.fields:disabled input,
+.fields:disabled select,
+.fields:disabled button {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  color: #c92a2a;
+}
+
+@media (prefers-color-scheme: dark) {
+  .error {
+    color: #ff8787;
+  }
+}

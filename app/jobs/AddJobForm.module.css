@@ -1,0 +1,83 @@
+/* Scoped to AddJobForm.tsx. Colors come from the variables in globals.css. */
+
+.form {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 20px 20px;
+  margin-bottom: 24px;
+}
+
+.heading {
+  font-size: 1rem;
+  margin-bottom: 12px;
+}
+
+.fields {
+  border: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 180px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.priceField {
+  flex: 0 1 120px;
+}
+
+.field input {
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--foreground);
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.field input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.submit {
+  font: inherit;
+  font-weight: 600;
+  padding: 9px 18px;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--accent-text);
+  cursor: pointer;
+}
+
+.submit:hover {
+  background: var(--accent-hover);
+}
+
+.fields:disabled input,
+.fields:disabled .submit {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  color: #c92a2a;
+}
+
+@media (prefers-color-scheme: dark) {
+  .error {
+    color: #ff8787;
+  }
+}
